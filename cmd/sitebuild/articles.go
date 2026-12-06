@@ -1698,6 +1698,9 @@ var articles = []articlePage{
 		Modified:    "2026-12-06",
 		ReadingTime: "4 min read",
 
+		CollectionTitle: "Studies & Collaborations",
+		CollectionURL:   "/studies/",
+
 		Related: []articleLink{{
 			Title: "What Is a Verification Boundary?",
 			Slug:  "what-is-a-verification-boundary",

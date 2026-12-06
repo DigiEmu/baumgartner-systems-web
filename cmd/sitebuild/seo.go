@@ -59,6 +59,11 @@ func buildSEOFiles() error {
 	sitemap +=
 		"  <url><loc>" +
 			siteURL +
+			"/studies/</loc></url>\n"
+
+	sitemap +=
+		"  <url><loc>" +
+			siteURL +
 			"/articles/</loc></url>\n"
 
 	for _, article := range articles {

@@ -41,6 +41,10 @@ func build() error {
 		return err
 	}
 
+	if err := buildStudiesPage(); err != nil {
+		return err
+	}
+
 	if err := buildArcaDemo(); err != nil {
 		return err
 	}

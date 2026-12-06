@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>{{ .MetaTitle }}</title>
+  <meta
+    name="description"
+    content="{{ .MetaDescription }}"
+  >
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="{{ .SiteURL }}{{ .CanonicalPath }}">
+
+  <meta property="og:site_name" content="Baumgartner Digital Infrastructure">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ .MetaTitle }}">
+  <meta
+    property="og:description"
+    content="Independent verification. Collaborative research. Evidence-based conclusions."
+  >
+  <meta property="og:url" content="{{ .SiteURL }}{{ .CanonicalPath }}">
+  <meta property="og:image" content="{{ .SiteURL }}/assets/images/brand/logo.webp">
+  <meta property="og:image:alt" content="Baumgartner Digital Infrastructure">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ .MetaTitle }}">
+  <meta name="twitter:description" content="Independent verification. Collaborative research. Evidence-based conclusions.">
+  <meta name="twitter:image" content="{{ .SiteURL }}/assets/images/brand/logo.webp">
+
+  <meta name="theme-color" content="#b8912b" id="theme-color-meta">
+
+  <link rel="icon" type="image/webp" href="/assets/images/brand/glyph.webp">
+
+  <script>
+    (() => {
+      const stored = (() => {
+        try { return localStorage.getItem("baumgartner-theme"); } catch (e) { return null; }
+      })();
+      const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = stored || (dark ? "dark" : "light");
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/studies.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "{{ .SiteURL }}/#organization",
+        "name": "Baumgartner Digital Infrastructure",
+        "url": "{{ .SiteURL }}/",
+        "email": "contact@digiemu.ch",
+        "location": {
+          "@type": "Country",
+          "name": "Switzerland"
+        },
+        "founder": {
+          "@type": "Person",
+          "name": "Bruno Baumgartner",
+          "jobTitle": "Software developer and independent technology researcher"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "{{ .SiteURL }}/#website",
+        "url": "{{ .SiteURL }}/",
+        "name": "Baumgartner Digital Infrastructure",
+        "publisher": {
+          "@id": "{{ .SiteURL }}/#organization"
+        }
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "{{ .SiteURL }}{{ .CanonicalPath }}#webpage",
+        "url": "{{ .SiteURL }}{{ .CanonicalPath }}",
+        "name": "{{ .MetaTitle }}",
+        "description": "{{ .MetaDescription }}",
+        "isPartOf": {
+          "@id": "{{ .SiteURL }}/#website"
+        },
+        "about": {
+          "@id": "{{ .SiteURL }}/#organization"
+        },
+        "publisher": {
+          "@id": "{{ .SiteURL }}/#organization"
+        }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "{{ .SiteURL }}{{ .CanonicalPath }}#studies",
+        "name": "Published studies",
+        "itemListElement": [
+          {{- range $i, $s := .Studies }}{{ if $i }},{{ end }}
+          {
+            "@type": "ListItem",
+            "position": {{ $s.Position }},
+            "name": "{{ $s.Title }}",
+            "url": "{{ $.SiteURL }}{{ $s.ArticleURL }}"
+          }
+          {{- end }}
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "{{ .SiteURL }}/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Studies & Collaborations",
+            "item": "{{ .SiteURL }}{{ .CanonicalPath }}"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+
+      <a
+        class="site-brand"
+        href="/"
+        aria-label="Baumgartner Digital Infrastructure home"
+      >
+        <picture class="site-brand__picture">
+          <source
+            srcset="/assets/images/brand/logo-header-dark.webp"
+            media="(prefers-color-scheme: dark)"
+          >
+          <img
+            class="site-brand__logo"
+            src="/assets/images/brand/logo-header.webp"
+            alt="Baumgartner Digital Infrastructure"
+            decoding="async"
+          >
+        </picture>
+      </a>
+
+      <button
+        class="mobile-nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Open navigation"
+      >
+        <span
+          class="mobile-nav-toggle__pearl"
+          aria-hidden="true"
+        >
+          <span class="mobile-nav-toggle__spark"></span>
+        </span>
+
+        <span class="sr-only">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Studies navigation">
+        <a href="/">Home</a>
+        <a href="/services/">Services</a>
+        <a href="/articles/">Articles</a>
+        <a href="/studies/" aria-current="page">Studies</a>
+        <a href="/arca/">Arca</a>
+        <a href="/pilot/">Pilot</a>
+        <a href="/about/">About</a>
+        <a href="/pilot/" class="site-nav__cta">Discuss a Pilot</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="studies-page">
+
+    <section class="studies-hero">
+      <div class="container">
+
+        <p class="eyebrow">Research / Publications</p>
+
+        <h1>Studies &amp; Collaborations</h1>
+
+        <p class="lead">
+          Independent verification. Collaborative research.
+          Evidence-based conclusions.
+        </p>
+
+        <p>
+          We collaborate with researchers, technology developers and
+          organisations to investigate the boundaries of digital evidence,
+          authorization, integrity and independent verification.
+        </p>
+
+        <p>
+          Our work combines controlled evaluations, transparent
+          methodologies and clearly defined evidential limitations.
+        </p>
+
+      </div>
+    </section>
+
+
+    <section class="studies-section">
+      <div class="container">
+
+        <div class="section-label">
+          <span class="section-number">01</span>
+          <span>Published studies</span>
+        </div>
+
+        <h2>Public registry of released evaluations.</h2>
+
+        <div class="study-list">
+
+          {{- range .Studies }}
+
+          <article class="study-card">
+
+            <div class="study-card__meta">
+              <span class="study-card__status">{{ .Status }}</span>
+              <span class="study-card__tag">{{ .Category }}</span>
+              <span class="study-card__id">{{ .ID }}</span>
+              <span aria-hidden="true">·</span>
+              <span>v{{ .Version }}</span>
+              <span aria-hidden="true">·</span>
+              <time datetime="{{ .Published }}">{{ .PublishedDisplay }}</time>
+            </div>
+
+            <h3>
+              <a href="{{ .ArticleURL }}">
+                {{ .Title }}
+              </a>
+            </h3>
+
+            <p class="study-card__collab">
+              {{- range $i, $o := .Organisations }}{{ if $i }} × {{ end }}{{ $o }}{{- end }}
+            </p>
+
+            <p>{{ .Summary }}</p>
+
+            {{- if .Contribution }}
+            <p class="study-card__contribution">
+              {{ .Contribution }}
+            </p>
+            {{- end }}
+
+            <p class="study-card__contributors">
+              Contributors:{{ range $i, $c := .Contributors }}{{ if $i }} and{{ end }} {{ $c }}{{- end }}
+            </p>
+
+            <a class="study-card__link" href="{{ .ArticleURL }}">
+              Read case study →
+            </a>
+
+          </article>
+
+          {{- end }}
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <section class="studies-section studies-section--alt">
+      <div class="container">
+
+        <div class="section-label">
+          <span class="section-number">02</span>
+          <span>Our Research Principles</span>
+        </div>
+
+        <h2>What governs our published work.</h2>
+
+        <div class="studies-grid">
+
+          <article class="study-principle">
+            <h3>Independent Verification</h3>
+            <p>
+              Verification conclusions must remain distinguishable from
+              the claims made by the systems being evaluated.
+            </p>
+          </article>
+
+          <article class="study-principle">
+            <h3>Evidence Sufficiency</h3>
+            <p>
+              The existence of evidence does not automatically establish
+              that it is sufficient to support a specific claim.
+            </p>
+          </article>
+
+          <article class="study-principle">
+            <h3>Reproducibility</h3>
+            <p>
+              Evaluation methods and verification procedures should
+              support reproducible conclusions within clearly defined
+              boundaries.
+            </p>
+          </article>
+
+          <article class="study-principle">
+            <h3>Transparent Limitations</h3>
+            <p>
+              Uncertainty, missing evidence and unsupported conclusions
+              must be documented rather than concealed.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <section class="studies-section">
+      <div class="container">
+
+        <div class="section-label">
+          <span class="section-number">03</span>
+          <span>Collaborate with us</span>
+        </div>
+
+        <div class="studies-collaborate">
+          <div>
+
+            <h2>Working together on verifiable evidence.</h2>
+
+            <p class="lead">
+              We welcome collaboration with academic researchers,
+              technology partners and organisations working on
+              trustworthy AI, digital evidence, cybersecurity and
+              independent verification.
+            </p>
+
+            <a class="cta" href="mailto:contact@digiemu.ch">
+              Discuss a collaboration
+            </a>
+
+          </div>
+
+          <div>
+            <h3 class="studies-collaborate__title">Research areas</h3>
+
+            <ul class="studies-areas">
+              <li>AI agent evaluation and governance</li>
+              <li>Independent evidence verification</li>
+              <li>Authorization and revocation semantics</li>
+              <li>Digital provenance and reproducibility</li>
+              <li>Cross-system interoperability</li>
+              <li>Post-quantum evidence resilience</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/assets/js/header.js" defer></script>
+  <script src="/assets/js/theme.js" defer></script>
+  <script src="/assets/js/cursor.js" defer></script>
+
+</body>
+</html>

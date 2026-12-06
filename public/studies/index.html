@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Studies &amp; Collaborations | Baumgartner Digital Infrastructure</title>
+  <meta
+    name="description"
+    content="Explore collaborative research, synthetic evaluations and independent verification studies conducted by Baumgartner Digital Infrastructure and DigiEmu."
+  >
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://baumgartner.systems/studies/">
+
+  <meta property="og:site_name" content="Baumgartner Digital Infrastructure">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Studies &amp; Collaborations | Baumgartner Digital Infrastructure">
+  <meta
+    property="og:description"
+    content="Independent verification. Collaborative research. Evidence-based conclusions."
+  >
+  <meta property="og:url" content="https://baumgartner.systems/studies/">
+  <meta property="og:image" content="https://baumgartner.systems/assets/images/brand/logo.webp">
+  <meta property="og:image:alt" content="Baumgartner Digital Infrastructure">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Studies &amp; Collaborations | Baumgartner Digital Infrastructure">
+  <meta name="twitter:description" content="Independent verification. Collaborative research. Evidence-based conclusions.">
+  <meta name="twitter:image" content="https://baumgartner.systems/assets/images/brand/logo.webp">
+
+  <meta name="theme-color" content="#b8912b" id="theme-color-meta">
+
+  <link rel="icon" type="image/webp" href="/assets/images/brand/glyph.webp">
+
+  <script>
+    (() => {
+      const stored = (() => {
+        try { return localStorage.getItem("baumgartner-theme"); } catch (e) { return null; }
+      })();
+      const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = stored || (dark ? "dark" : "light");
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/studies.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https:\/\/baumgartner.systems/#organization",
+        "name": "Baumgartner Digital Infrastructure",
+        "url": "https:\/\/baumgartner.systems/",
+        "email": "contact@digiemu.ch",
+        "location": {
+          "@type": "Country",
+          "name": "Switzerland"
+        },
+        "founder": {
+          "@type": "Person",
+          "name": "Bruno Baumgartner",
+          "jobTitle": "Software developer and independent technology researcher"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https:\/\/baumgartner.systems/#website",
+        "url": "https:\/\/baumgartner.systems/",
+        "name": "Baumgartner Digital Infrastructure",
+        "publisher": {
+          "@id": "https:\/\/baumgartner.systems/#organization"
+        }
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "https:\/\/baumgartner.systems\/studies\/#webpage",
+        "url": "https:\/\/baumgartner.systems\/studies\/",
+        "name": "Studies \u0026 Collaborations | Baumgartner Digital Infrastructure",
+        "description": "Explore collaborative research, synthetic evaluations and independent verification studies conducted by Baumgartner Digital Infrastructure and DigiEmu.",
+        "isPartOf": {
+          "@id": "https:\/\/baumgartner.systems/#website"
+        },
+        "about": {
+          "@id": "https:\/\/baumgartner.systems/#organization"
+        },
+        "publisher": {
+          "@id": "https:\/\/baumgartner.systems/#organization"
+        }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https:\/\/baumgartner.systems\/studies\/#studies",
+        "name": "Published studies",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "What a Reproducible Hash Can—and Cannot—Establish",
+            "url": "https:\/\/baumgartner.systems\/articles\/eval-001-reproducible-hash-evidence\/"
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https:\/\/baumgartner.systems/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Studies & Collaborations",
+            "item": "https:\/\/baumgartner.systems\/studies\/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+
+      <a
+        class="site-brand"
+        href="/"
+        aria-label="Baumgartner Digital Infrastructure home"
+      >
+        <picture class="site-brand__picture">
+          <source
+            srcset="/assets/images/brand/logo-header-dark.webp"
+            media="(prefers-color-scheme: dark)"
+          >
+          <img
+            class="site-brand__logo"
+            src="/assets/images/brand/logo-header.webp"
+            alt="Baumgartner Digital Infrastructure"
+            decoding="async"
+          >
+        </picture>
+      </a>
+
+      <button
+        class="mobile-nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Open navigation"
+      >
+        <span
+          class="mobile-nav-toggle__pearl"
+          aria-hidden="true"
+        >
+          <span class="mobile-nav-toggle__spark"></span>
+        </span>
+
+        <span class="sr-only">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Studies navigation">
+        <a href="/">Home</a>
+        <a href="/services/">Services</a>
+        <a href="/articles/">Articles</a>
+        <a href="/studies/" aria-current="page">Studies</a>
+        <a href="/arca/">Arca</a>
+        <a href="/pilot/">Pilot</a>
+        <a href="/about/">About</a>
+        <a href="/pilot/" class="site-nav__cta">Discuss a Pilot</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="studies-page">
+
+    <section class="studies-hero">
+      <div class="container">
+
+        <p class="eyebrow">Research / Publications</p>
+
+        <h1>Studies &amp; Collaborations</h1>
+
+        <p class="lead">
+          Independent verification. Collaborative research.
+          Evidence-based conclusions.
+        </p>
+
+        <p>
+          We collaborate with researchers, technology developers and
+          organisations to investigate the boundaries of digital evidence,
+          authorization, integrity and independent verification.
+        </p>
+
+        <p>
+          Our work combines controlled evaluations, transparent
+          methodologies and clearly defined evidential limitations.
+        </p>
+
+      </div>
+    </section>
+
+
+    <section class="studies-section">
+      <div class="container">
+
+        <div class="section-label">
+          <span class="section-number">01</span>
+          <span>Published studies</span>
+        </div>
+
+        <h2>Public registry of released evaluations.</h2>
+
+        <div class="study-list">
+
+          <article class="study-card">
+
+            <div class="study-card__meta">
+              <span class="study-card__status">Published</span>
+              <span class="study-card__tag">Synthetic Evaluation</span>
+              <span class="study-card__id">EVAL-001</span>
+              <span aria-hidden="true">·</span>
+              <span>v0.1</span>
+              <span aria-hidden="true">·</span>
+              <time datetime="2026-12-06">December 6, 2026</time>
+            </div>
+
+            <h3>
+              <a href="/articles/eval-001-reproducible-hash-evidence/">
+                What a Reproducible Hash Can—and Cannot—Establish
+              </a>
+            </h3>
+
+            <p class="study-card__collab">DigiEmu × Nugalaxy
+            </p>
+
+            <p>A collaborative synthetic rollback study examining the distinction between integrity verification and claim-specific authorization evidence.</p>
+            <p class="study-card__contribution">
+              Evaluation design and independent evidence review by Nugalaxy.
+            </p>
+
+            <p class="study-card__contributors">
+              Contributors: Bruno Baumgartner and Sara Mohseni
+            </p>
+
+            <a class="study-card__link" href="/articles/eval-001-reproducible-hash-evidence/">
+              Read case study →
+            </a>
+
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <section class="studies-section studies-section--alt">
+      <div class="container">
+
+        <div class="section-label">
+          <span class="section-number">02</span>
+          <span>Our Research Principles</span>
+        </div>
+
+        <h2>What governs our published work.</h2>
+
+        <div class="studies-grid">
+
+          <article class="study-principle">
+            <h3>Independent Verification</h3>
+            <p>
+              Verification conclusions must remain distinguishable from
+              the claims made by the systems being evaluated.
+            </p>
+          </article>
+
+          <article class="study-principle">
+            <h3>Evidence Sufficiency</h3>
+            <p>
+              The existence of evidence does not automatically establish
+              that it is sufficient to support a specific claim.
+            </p>
+          </article>
+
+          <article class="study-principle">
+            <h3>Reproducibility</h3>
+            <p>
+              Evaluation methods and verification procedures should
+              support reproducible conclusions within clearly defined
+              boundaries.
+            </p>
+          </article>
+
+          <article class="study-principle">
+            <h3>Transparent Limitations</h3>
+            <p>
+              Uncertainty, missing evidence and unsupported conclusions
+              must be documented rather than concealed.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <section class="studies-section">
+      <div class="container">
+
+        <div class="section-label">
+          <span class="section-number">03</span>
+          <span>Collaborate with us</span>
+        </div>
+
+        <div class="studies-collaborate">
+          <div>
+
+            <h2>Working together on verifiable evidence.</h2>
+
+            <p class="lead">
+              We welcome collaboration with academic researchers,
+              technology partners and organisations working on
+              trustworthy AI, digital evidence, cybersecurity and
+              independent verification.
+            </p>
+
+            <a class="cta" href="mailto:contact@digiemu.ch">
+              Discuss a collaboration
+            </a>
+
+          </div>
+
+          <div>
+            <h3 class="studies-collaborate__title">Research areas</h3>
+
+            <ul class="studies-areas">
+              <li>AI agent evaluation and governance</li>
+              <li>Independent evidence verification</li>
+              <li>Authorization and revocation semantics</li>
+              <li>Digital provenance and reproducibility</li>
+              <li>Cross-system interoperability</li>
+              <li>Post-quantum evidence resilience</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/assets/js/header.js" defer></script>
+  <script src="/assets/js/theme.js" defer></script>
+  <script src="/assets/js/cursor.js" defer></script>
+
+</body>
+</html>

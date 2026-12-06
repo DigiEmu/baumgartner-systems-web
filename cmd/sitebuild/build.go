@@ -152,6 +152,53 @@ func buildArticlePages() error {
 
 	return nil
 }
+func buildStudiesPage() error {
+	tmpl, err := template.ParseFiles(
+		"templates/studies.html",
+	)
+
+	if err != nil {
+		return fmt.Errorf(
+			"parse studies template: %w",
+			err,
+		)
+	}
+
+	publicStudies := make([]study, 0, len(studies))
+	for _, s := range studies {
+		if s.PublicVisibility {
+			s.Position = len(publicStudies) + 1
+			publicStudies = append(publicStudies, s)
+		}
+	}
+
+	page := studiesPage{
+		MetaTitle:       "Studies & Collaborations | Baumgartner Digital Infrastructure",
+		MetaDescription: "Explore collaborative research, synthetic evaluations and independent verification studies conducted by Baumgartner Digital Infrastructure and DigiEmu.",
+		CanonicalPath:   "/studies/",
+		SiteURL:         siteURL,
+		Studies:         publicStudies,
+	}
+
+	target := filepath.Join(
+		publicDir,
+		"studies",
+		"index.html",
+	)
+
+	if err := renderTemplate(
+		tmpl,
+		target,
+		page,
+	); err != nil {
+		return fmt.Errorf(
+			"build studies page: %w",
+			err,
+		)
+	}
+
+	return nil
+}
 func buildArcaDemo() error {
 	tmpl, err :=
 		template.ParseFiles(

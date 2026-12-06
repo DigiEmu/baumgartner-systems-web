@@ -1,0 +1,302 @@
+/* =========================================================
+   STUDIES PAGE — ISOLATE FROM GLOBAL STACKED SECTION RULES
+   ========================================================= */
+
+.studies-page {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+}
+
+.studies-page > section {
+  position: relative !important;
+  inset: auto !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+
+  display: block !important;
+
+  width: 100% !important;
+  max-width: none !important;
+
+  height: auto !important;
+  min-height: 0 !important;
+
+  overflow: visible !important;
+
+  transform: none !important;
+  z-index: auto !important;
+
+  padding:
+    clamp(4rem, 7vw, 6.5rem)
+    var(--space-l) !important;
+}
+
+.studies-page .container {
+  position: relative !important;
+  width: 100% !important;
+  max-width: var(--section-width, 1100px);
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.studies-hero {
+  border-top: 0 !important;
+
+  padding-top:
+    clamp(9rem, 14vw, 13rem) !important;
+
+  padding-bottom:
+    clamp(4rem, 7vw, 6rem) !important;
+}
+
+.studies-hero h1 {
+  margin-top: 1rem;
+  max-width: 850px;
+}
+
+.studies-hero .lead {
+  margin-top: 1.5rem;
+  max-width: 760px;
+  font-size: 1.2rem;
+  line-height: 1.7;
+}
+
+.studies-hero p:not(.eyebrow):not(.lead) {
+  margin-top: 1.25rem;
+  max-width: 760px;
+  line-height: 1.8;
+}
+
+
+/* =========================================================
+   SECTIONS
+   ========================================================= */
+
+.studies-section {
+  border-top: 1px solid var(--line) !important;
+}
+
+.studies-section--alt {
+  background: var(--surface);
+}
+
+.studies-section h2 {
+  margin-top: 1rem;
+  max-width: 850px;
+}
+
+
+/* =========================================================
+   STUDY CARDS
+   ========================================================= */
+
+.study-list {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 2.5rem;
+  max-width: 860px;
+}
+
+.study-card {
+  padding: 2rem;
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+
+.study-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.study-card__status {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid rgba(22, 101, 52, 0.35);
+  border-radius: var(--radius-s);
+  background: rgba(22, 101, 52, 0.08);
+  color: #166534;
+  font-weight: 600;
+}
+
+.study-card__tag {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  color: var(--text-muted);
+}
+
+.study-card__id {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.study-card h3 {
+  margin: 1rem 0 0.5rem;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.study-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.study-card h3 a:hover,
+.study-card h3 a:focus-visible {
+  color: var(--accent);
+}
+
+.study-card h3 a:focus-visible,
+.study-card__link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.study-card__collab {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.study-card__contribution {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.study-card__contributors {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  opacity: 0.65;
+}
+
+.study-card__link {
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+.study-card p {
+  line-height: 1.75;
+}
+
+
+/* =========================================================
+   PRINCIPLES GRID
+   ========================================================= */
+
+.studies-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 2.5rem;
+}
+
+.study-principle {
+  padding: 1.75rem;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  min-width: 0;
+}
+
+.study-principle h3 {
+  margin-bottom: 0.75rem;
+  font-size: 1.1rem;
+}
+
+.study-principle p {
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+
+/* =========================================================
+   COLLABORATE
+   ========================================================= */
+
+.studies-collaborate {
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  margin-top: 1.5rem;
+}
+
+.studies-collaborate .lead {
+  margin: 1.25rem 0 2rem;
+  max-width: 620px;
+  line-height: 1.8;
+}
+
+.studies-collaborate__title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.studies-areas {
+  margin-top: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.studies-areas li {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.6;
+}
+
+.studies-areas li::before {
+  content: "—";
+  margin-right: 0.6rem;
+  color: var(--accent);
+}
+
+
+/* =========================================================
+   DARK MODE
+   ========================================================= */
+
+:root[data-theme="dark"] .study-card__status {
+  color: #4ac26b;
+  border-color: rgba(74, 194, 107, 0.35);
+  background: rgba(74, 194, 107, 0.12);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .studies-collaborate {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .studies-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .study-card {
+    padding: 1.5rem;
+  }
+}

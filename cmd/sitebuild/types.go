@@ -84,6 +84,34 @@ type articleContributor struct {
 	Affiliation string
 }
 
+type study struct {
+	ID               string
+	Position         int
+	Title            string
+	Summary          string
+	Category         string
+	Status           string
+	Version          string
+	Published        string
+	PublishedDisplay string
+	Contribution     string
+	Organisations    []string
+	Contributors     []string
+	ArticleURL       string
+	PDFURL           string
+	DOI              string
+	RepositoryURL    string
+	PublicVisibility bool
+}
+
+type studiesPage struct {
+	MetaTitle       string
+	MetaDescription string
+	CanonicalPath   string
+	SiteURL         string
+	Studies         []study
+}
+
 type articlePage struct {
 	Slug            string
 	Cluster         string
@@ -104,4 +132,7 @@ type articlePage struct {
 	SiteURL         string
 	Related         []articleLink
 	Sections        []articleSection
+
+	CollectionTitle string
+	CollectionURL   string
 }
