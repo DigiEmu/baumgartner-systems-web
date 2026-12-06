@@ -1,5 +1,7 @@
 package main
 
+import "html/template"
+
 var articles = []articlePage{
 	{
 		Slug:    "ai-evidence-infrastructure",
@@ -1663,6 +1665,203 @@ var articles = []articlePage{
 					"The best pilot is usually not the most ambitious one.",
 					"Choose a decision path where missing provenance, uncertain state or weak reconstruction already creates a practical problem.",
 					"Make that one path inspectable from source evidence to verification result. Then use the evidence from the pilot to decide whether the verification approach should expand.",
+				},
+			},
+		},
+	},
+	{
+		Slug:    "eval-001-reproducible-hash-evidence",
+		Cluster: "Case Study",
+
+		Title:    "What a Reproducible Hash Can—and Cannot—Establish",
+		Subtitle: "A Synthetic Rollback and Authorization Evidence Study",
+
+		MetaTitle: "What a Reproducible Hash Can—and Cannot—Establish | Baumgartner Digital Infrastructure",
+
+		MetaDescription: "A collaborative synthetic evaluation examining the distinction between reproducible digital evidence, integrity verification and claim-specific authorization evidence.",
+
+		Description: "A collaborative synthetic evaluation examining the distinction between reproducible digital evidence, integrity verification and claim-specific authorization evidence.",
+
+		Category:      "Case Study",
+		Version:       "0.1",
+		Collaboration: "DigiEmu × Nugalaxy",
+
+		Contributors: []articleContributor{{
+			Name:        "Bruno Baumgartner",
+			Affiliation: "DigiEmu",
+		}, {
+			Name:        "Sara Mohseni",
+			Affiliation: "Nugalaxy",
+		}},
+
+		Published:   "2026-12-06",
+		Modified:    "2026-12-06",
+		ReadingTime: "4 min read",
+
+		Related: []articleLink{{
+			Title: "What Is a Verification Boundary?",
+			Slug:  "what-is-a-verification-boundary",
+		}, {
+			Title: "What Is a Structured Verification Result?",
+			Slug:  "what-is-a-structured-verification-result",
+		}, {
+			Title: "Replayability vs Reproducibility in AI Workflows",
+			Slug:  "replayability-vs-reproducibility-in-ai-workflows",
+		}},
+
+		Sections: []articleSection{
+			{
+				Title: "Abstract",
+				Paragraphs: []string{
+					"In our synthetic rollback study, both sets of records supported the same rollback and recovery. When we withheld the grant record, the remaining evidence was insufficient to establish that the request was authorized.",
+					"This evaluation explores the distinction between reproducible digital evidence and the sufficiency of that evidence to establish a specific claim.",
+				},
+			},
+			{
+				Title: "Research question",
+				Paragraphs: []string{
+					"Can independently verified digital evidence establish not only what happened within a workflow, but also whether the underlying request was authorized?",
+					"A reproducible hash can establish consistency against a defined reference. However, consistency alone does not establish authorization, legitimacy or the completeness of the available evidence.",
+				},
+			},
+			{
+				Title: "Evaluation design",
+				Paragraphs: []string{
+					"EVAL-001 compared two synthetic evidence sets representing a rollback and recovery scenario.",
+					"Scenario A: evidence supporting rollback, recovery and request authorization.",
+					"Scenario B: evidence supporting the same rollback and recovery, with the authorization grant record withheld.",
+					"Both scenarios were evaluated against the same defined claims.",
+				},
+			},
+			{
+				Title: "Results",
+				HTML: template.HTML(`<div class="eval-table-wrap" tabindex="0" role="region" aria-label="Evaluation claim comparison table">
+  <table class="eval-table">
+    <thead>
+      <tr>
+        <th scope="col">Evaluation claim</th>
+        <th scope="col">Scenario A</th>
+        <th scope="col">Scenario B</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Request authorization</th>
+        <td><span class="eval-result eval-result--ok">Supported</span></td>
+        <td><span class="eval-result eval-result--warn">Insufficient evidence</span></td>
+      </tr>
+      <tr>
+        <th scope="row">Rollback effect</th>
+        <td><span class="eval-result eval-result--ok">Supported</span></td>
+        <td><span class="eval-result eval-result--ok">Supported</span></td>
+      </tr>
+      <tr>
+        <th scope="row">Recovery</th>
+        <td><span class="eval-result eval-result--ok">Supported</span></td>
+        <td><span class="eval-result eval-result--ok">Supported</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<figure class="eval-compare">
+  <div class="eval-compare__grid">
+    <div class="eval-scenario">
+      <h3>Scenario A</h3>
+      <ul>
+        <li><span class="eval-badge eval-badge--ok">Grant record available</span></li>
+        <li><span class="eval-badge eval-badge--ok">Authorization supported</span></li>
+        <li><span class="eval-badge eval-badge--ok">Rollback supported</span></li>
+        <li><span class="eval-badge eval-badge--ok">Recovery supported</span></li>
+      </ul>
+    </div>
+    <div class="eval-scenario">
+      <h3>Scenario B</h3>
+      <ul>
+        <li><span class="eval-badge eval-badge--warn">Grant record withheld</span></li>
+        <li><span class="eval-badge eval-badge--warn">Authorization: insufficient evidence</span></li>
+        <li><span class="eval-badge eval-badge--ok">Rollback supported</span></li>
+        <li><span class="eval-badge eval-badge--ok">Recovery supported</span></li>
+      </ul>
+    </div>
+  </div>
+  <figcaption>Same rollback. Same recovery. Different evidential conclusion regarding authorization.</figcaption>
+</figure>
+<p>The absence of the grant record affected the authorization conclusion without invalidating the evidence supporting rollback and recovery.</p>`),
+			},
+			{
+				Title: "Interpretation",
+				Paragraphs: []string{
+					"Successful integrity verification does not automatically establish that every claim associated with a workflow is supported.",
+					"An evidence set may be internally consistent and reproducible while remaining insufficient to establish authorization.",
+					"This distinction is particularly relevant to agentic AI systems, automated workflows, governance frameworks and independent assurance processes.",
+				},
+			},
+			{
+				Title: "Implications for DigiEmu",
+				Paragraphs: []string{
+					"EVAL-001 illustrates why an independent verification layer must distinguish between:",
+				},
+				Points: []string{
+					"Integrity verification",
+					"Evidence availability",
+					"Claim-specific evidence sufficiency",
+					"Authorization",
+					"Observed outcomes",
+				},
+				HTML: template.HTML(`<p>The objective is not to manufacture certainty, but to preserve the boundary between what can and cannot be established from the available evidence.</p>
+<p>This boundary is also how <a href="/core/">DigiEmu Core</a> scopes deterministic verification, how <a href="/vsc/">VSC</a> treats state reduction and recovery, and how <a href="/arca/">Arca</a> structures evidence infrastructure.</p>`),
+			},
+			{
+				Title: "Limitations",
+				Paragraphs: []string{
+					"EVAL-001 is a controlled synthetic evaluation, not a production deployment or an external security certification.",
+					"The study does not establish additional cryptographic integrity properties of DigiEmu Core, nor does it demonstrate that an unauthorized action occurred.",
+					"Insufficient evidence of authorization is not proof of unauthorized activity.",
+				},
+			},
+			{
+				Title: "Contributions",
+				HTML: template.HTML(`<dl class="eval-contributions">
+  <dt>DigiEmu / Baumgartner Digital Infrastructure</dt>
+  <dd>Technical implementation and verification infrastructure.</dd>
+  <dt>Sara Mohseni / <a href="https://nugalaxy.ai/" target="_blank" rel="noopener noreferrer">Nugalaxy</a></dt>
+  <dd>Evaluation design and independent evidence review.</dd>
+</dl>`),
+			},
+			{
+				Title: "Further reading",
+				HTML: template.HTML(`<div class="eval-reading article-card">
+  <h3>
+    AI Agent Evaluation Design: From Requirements to Cases, Checks, and Decisions
+  </h3>
+  <p class="eval-reading__author">
+    By Sara Mohseni, Founder of
+    <a href="https://nugalaxy.ai/" target="_blank" rel="noopener noreferrer">Nugalaxy</a>.
+  </p>
+  <p>
+    For readers interested in structured AI agent evaluation, claim-specific
+    evidence sufficiency and the design of meaningful evaluation cases,
+    Sara Mohseni's book provides a complementary resource.
+  </p>
+  <a
+    class="article-card__link"
+    href="https://nugalaxy.ai/books/ai-agent-evaluation-design"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Explore the book
+    <span class="sr-only">(opens in new tab)</span>
+    →
+  </a>
+</div>`),
+			},
+			{
+				Title: "Conclusion",
+				Paragraphs: []string{
+					"A reproducible hash can support integrity verification.",
+					"It cannot, by itself, establish the sufficiency of evidence for every claim.",
+					"Independent verification must preserve this distinction.",
+					"Security. Accountability. Freedom. Human Dignity.",
 				},
 			},
 		},

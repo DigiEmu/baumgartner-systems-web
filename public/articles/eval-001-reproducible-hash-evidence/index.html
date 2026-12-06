@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>What a Reproducible Hash Can—and Cannot—Establish | Baumgartner Digital Infrastructure</title>
+
+  <meta
+    name="description"
+    content="A collaborative synthetic evaluation examining the distinction between reproducible digital evidence, integrity verification and claim-specific authorization evidence."
+  >
+
+  <meta
+    name="robots"
+    content="index,follow,max-image-preview:large"
+  >
+
+  <link
+    rel="canonical"
+    href="https://baumgartner.systems/articles/eval-001-reproducible-hash-evidence/"
+  >
+
+  <meta property="og:site_name" content="Baumgartner Digital Infrastructure">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What a Reproducible Hash Can—and Cannot—Establish | Baumgartner Digital Infrastructure">
+  <meta property="og:description" content="A collaborative synthetic evaluation examining the distinction between reproducible digital evidence, integrity verification and claim-specific authorization evidence.">
+  <meta property="og:url" content="https://baumgartner.systems/articles/eval-001-reproducible-hash-evidence/">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="What a Reproducible Hash Can—and Cannot—Establish | Baumgartner Digital Infrastructure">
+  <meta name="twitter:description" content="A collaborative synthetic evaluation examining the distinction between reproducible digital evidence, integrity verification and claim-specific authorization evidence.">
+
+  <meta
+    name="theme-color"
+    content="#b8912b"
+    id="theme-color-meta"
+  >
+
+
+  <link
+    rel="icon"
+    type="image/webp"
+    href="/assets/images/brand/glyph.webp"
+  >
+
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/articles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "What a Reproducible Hash Can—and Cannot—Establish",
+    "description": "A collaborative synthetic evaluation examining the distinction between reproducible digital evidence, integrity verification and claim-specific authorization evidence.",
+    "datePublished": "2026-12-06",
+    "dateModified": "2026-12-06",
+    "mainEntityOfPage": "https:\/\/baumgartner.systems\/articles\/eval-001-reproducible-hash-evidence\/",
+    "author": {
+      "@type": "Organization",
+      "name": "Baumgartner Digital Infrastructure",
+      "url": "https:\/\/baumgartner.systems/"
+    },
+    "contributor": [
+      {
+        "@type": "Person",
+        "name": "Bruno Baumgartner",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "DigiEmu"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "Sara Mohseni",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Nugalaxy"
+        }
+      }
+    ],
+    "publisher": {
+      "@type": "Organization",
+      "name": "Baumgartner Digital Infrastructure",
+      "url": "https:\/\/baumgartner.systems/"
+    }
+  }
+  </script>
+
+  <script>
+    (() => {
+      const stored = (() => {
+        try { return localStorage.getItem("baumgartner-theme"); } catch (e) { return null; }
+      })();
+      const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme =
+        stored || (dark ? "dark" : "light");
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https:\/\/baumgartner.systems/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Articles",
+        "item": "https:\/\/baumgartner.systems/articles/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "What a Reproducible Hash Can—and Cannot—Establish",
+        "item": "https:\/\/baumgartner.systems\/articles\/eval-001-reproducible-hash-evidence\/"
+      }
+    ]
+  }
+  </script>
+
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+
+    <a
+      class="site-brand"
+      href="/"
+      aria-label="Baumgartner Digital Infrastructure home"
+    >
+      <picture class="site-brand__picture">
+        <source
+          srcset="/assets/images/brand/logo-header-dark.webp"
+          media="(prefers-color-scheme: dark)"
+        >
+
+        <img
+          class="site-brand__logo"
+          src="/assets/images/brand/logo-header.webp"
+          alt="Baumgartner Digital Infrastructure"
+          decoding="async"
+        >
+      </picture>
+    </a>
+    <button
+      class="mobile-nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      aria-label="Open navigation"
+    >
+      <span
+        class="mobile-nav-toggle__pearl"
+        aria-hidden="true"
+      >
+        <span class="mobile-nav-toggle__spark"></span>
+      </span>
+
+      <span class="sr-only">Menu</span>
+    </button>
+
+
+    <nav class="site-nav" id="site-nav" aria-label="Article navigation">
+      <a href="/">Home</a>
+      <a href="/services/">Services</a>
+      <a href="/articles/">Articles</a>
+      <a href="/arca/">Arca</a>
+      <a href="/pilot/">Pilot</a>
+      <a href="/about/">About</a>
+    </nav>
+
+  </div>
+</header>
+
+<main class="article-page">
+
+  <article class="article">
+
+    <header class="article-header">
+
+      <p class="section-label">Case Study
+      </p>
+
+      <h1>What a Reproducible Hash Can—and Cannot—Establish</h1>
+      <p class="article-subtitle">
+        A Synthetic Rollback and Authorization Evidence Study
+      </p>
+
+      <p class="article-lead">
+        A collaborative synthetic evaluation examining the distinction between reproducible digital evidence, integrity verification and claim-specific authorization evidence.
+      </p>
+
+      <div class="article-meta">
+        <time datetime="2026-12-06">
+          2026-12-06
+        </time>
+
+        <span aria-hidden="true">·</span>
+
+        <span>4 min read</span>
+
+        <span aria-hidden="true">·</span>
+
+        <span>Version 0.1</span>
+
+        <span aria-hidden="true">·</span>
+
+        <span>Bruno Baumgartner and Sara Mohseni
+        </span>
+
+        <span aria-hidden="true">·</span>
+
+        <span>DigiEmu × Nugalaxy</span>
+      </div>
+
+    </header>
+
+    <div class="article-body">
+
+      <section class="article-section">
+
+        <h2>Abstract</h2>
+        <p>In our synthetic rollback study, both sets of records supported the same rollback and recovery. When we withheld the grant record, the remaining evidence was insufficient to establish that the request was authorized.</p>
+        <p>This evaluation explores the distinction between reproducible digital evidence and the sufficiency of that evidence to establish a specific claim.</p>
+
+      </section>
+
+      <section class="article-section">
+
+        <h2>Research question</h2>
+        <p>Can independently verified digital evidence establish not only what happened within a workflow, but also whether the underlying request was authorized?</p>
+        <p>A reproducible hash can establish consistency against a defined reference. However, consistency alone does not establish authorization, legitimacy or the completeness of the available evidence.</p>
+
+      </section>
+
+      <section class="article-section">
+
+        <h2>Evaluation design</h2>
+        <p>EVAL-001 compared two synthetic evidence sets representing a rollback and recovery scenario.</p>
+        <p>Scenario A: evidence supporting rollback, recovery and request authorization.</p>
+        <p>Scenario B: evidence supporting the same rollback and recovery, with the authorization grant record withheld.</p>
+        <p>Both scenarios were evaluated against the same defined claims.</p>
+
+      </section>
+
+      <section class="article-section">
+
+        <h2>Results</h2>
+        <div class="eval-table-wrap" tabindex="0" role="region" aria-label="Evaluation claim comparison table">
+  <table class="eval-table">
+    <thead>
+      <tr>
+        <th scope="col">Evaluation claim</th>
+        <th scope="col">Scenario A</th>
+        <th scope="col">Scenario B</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Request authorization</th>
+        <td><span class="eval-result eval-result--ok">Supported</span></td>
+        <td><span class="eval-result eval-result--warn">Insufficient evidence</span></td>
+      </tr>
+      <tr>
+        <th scope="row">Rollback effect</th>
+        <td><span class="eval-result eval-result--ok">Supported</span></td>
+        <td><span class="eval-result eval-result--ok">Supported</span></td>
+      </tr>
+      <tr>
+        <th scope="row">Recovery</th>
+        <td><span class="eval-result eval-result--ok">Supported</span></td>
+        <td><span class="eval-result eval-result--ok">Supported</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<figure class="eval-compare">
+  <div class="eval-compare__grid">
+    <div class="eval-scenario">
+      <h3>Scenario A</h3>
+      <ul>
+        <li><span class="eval-badge eval-badge--ok">Grant record available</span></li>
+        <li><span class="eval-badge eval-badge--ok">Authorization supported</span></li>
+        <li><span class="eval-badge eval-badge--ok">Rollback supported</span></li>
+        <li><span class="eval-badge eval-badge--ok">Recovery supported</span></li>
+      </ul>
+    </div>
+    <div class="eval-scenario">
+      <h3>Scenario B</h3>
+      <ul>
+        <li><span class="eval-badge eval-badge--warn">Grant record withheld</span></li>
+        <li><span class="eval-badge eval-badge--warn">Authorization: insufficient evidence</span></li>
+        <li><span class="eval-badge eval-badge--ok">Rollback supported</span></li>
+        <li><span class="eval-badge eval-badge--ok">Recovery supported</span></li>
+      </ul>
+    </div>
+  </div>
+  <figcaption>Same rollback. Same recovery. Different evidential conclusion regarding authorization.</figcaption>
+</figure>
+<p>The absence of the grant record affected the authorization conclusion without invalidating the evidence supporting rollback and recovery.</p>
+
+      </section>
+
+      <section class="article-section">
+
+        <h2>Interpretation</h2>
+        <p>Successful integrity verification does not automatically establish that every claim associated with a workflow is supported.</p>
+        <p>An evidence set may be internally consistent and reproducible while remaining insufficient to establish authorization.</p>
+        <p>This distinction is particularly relevant to agentic AI systems, automated workflows, governance frameworks and independent assurance processes.</p>
+
+      </section>
+
+      <section class="article-section">
+
+        <h2>Implications for DigiEmu</h2>
+        <p>EVAL-001 illustrates why an independent verification layer must distinguish between:</p>
+        <ul>
+          <li>Integrity verification</li>
+          <li>Evidence availability</li>
+          <li>Claim-specific evidence sufficiency</li>
+          <li>Authorization</li>
+          <li>Observed outcomes</li>
+        </ul>
+        <p>The objective is not to manufacture certainty, but to preserve the boundary between what can and cannot be established from the available evidence.</p>
+<p>This boundary is also how <a href="/core/">DigiEmu Core</a> scopes deterministic verification, how <a href="/vsc/">VSC</a> treats state reduction and recovery, and how <a href="/arca/">Arca</a> structures evidence infrastructure.</p>
+
+      </section>
+
+      <section class="article-section">
+
+        <h2>Limitations</h2>
+        <p>EVAL-001 is a controlled synthetic evaluation, not a production deployment or an external security certification.</p>
+        <p>The study does not establish additional cryptographic integrity properties of DigiEmu Core, nor does it demonstrate that an unauthorized action occurred.</p>
+        <p>Insufficient evidence of authorization is not proof of unauthorized activity.</p>
+
+      </section>
+
+      <section class="article-section">
+
+        <h2>Contributions</h2>
+        <dl class="eval-contributions">
+  <dt>DigiEmu / Baumgartner Digital Infrastructure</dt>
+  <dd>Technical implementation and verification infrastructure.</dd>
+  <dt>Sara Mohseni / <a href="https://nugalaxy.ai/" target="_blank" rel="noopener noreferrer">Nugalaxy</a></dt>
+  <dd>Evaluation design and independent evidence review.</dd>
+</dl>
+
+      </section>
+
+      <section class="article-section">
+
+        <h2>Further reading</h2>
+        <div class="eval-reading article-card">
+  <h3>
+    AI Agent Evaluation Design: From Requirements to Cases, Checks, and Decisions
+  </h3>
+  <p class="eval-reading__author">
+    By Sara Mohseni, Founder of
+    <a href="https://nugalaxy.ai/" target="_blank" rel="noopener noreferrer">Nugalaxy</a>.
+  </p>
+  <p>
+    For readers interested in structured AI agent evaluation, claim-specific
+    evidence sufficiency and the design of meaningful evaluation cases,
+    Sara Mohseni's book provides a complementary resource.
+  </p>
+  <a
+    class="article-card__link"
+    href="https://nugalaxy.ai/books/ai-agent-evaluation-design"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Explore the book
+    <span class="sr-only">(opens in new tab)</span>
+    →
+  </a>
+</div>
+
+      </section>
+
+      <section class="article-section">
+
+        <h2>Conclusion</h2>
+        <p>A reproducible hash can support integrity verification.</p>
+        <p>It cannot, by itself, establish the sufficiency of evidence for every claim.</p>
+        <p>Independent verification must preserve this distinction.</p>
+        <p>Security. Accountability. Freedom. Human Dignity.</p>
+
+      </section>
+
+    </div>
+
+    <aside class="article-related">
+
+      <p class="section-label">
+        Related technical notes
+      </p>
+
+      <ul>
+        <li>
+          <a href="/articles/what-is-a-verification-boundary/">
+            What Is a Verification Boundary?
+          </a>
+        </li>
+        <li>
+          <a href="/articles/what-is-a-structured-verification-result/">
+            What Is a Structured Verification Result?
+          </a>
+        </li>
+        <li>
+          <a href="/articles/replayability-vs-reproducibility-in-ai-workflows/">
+            Replayability vs Reproducibility in AI Workflows
+          </a>
+        </li>
+      </ul>
+
+    </aside>
+    <aside class="article-cta">
+
+      <p class="section-label">
+        Verification pilot
+      </p>
+
+      <h2>
+        Start with one verification problem that matters.
+      </h2>
+
+      <p>
+        Map one AI-assisted decision path from source evidence to outcome,
+        identify the verification gaps, and test whether the process can be
+        reconstructed and independently reviewed.
+      </p>
+
+      <a class="cta" href="/pilot/">
+        Discuss a Pilot
+      </a>
+
+      <p class="article-cta__secondary">
+        <a href="/articles/how-to-design-an-ai-verification-pilot/">
+          Explore the pilot approach
+        </a>
+      </p>
+
+    </aside>
+
+  </article>
+
+</main>
+
+<script src="/assets/js/header.js" defer></script>
+<script src="/assets/js/theme.js" defer></script>
+
+<script src="/assets/js/cursor.js" defer></script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+

@@ -1,5 +1,7 @@
 package main
 
+import "html/template"
+
 type page struct {
 	Source string
 	Target string
@@ -69,6 +71,7 @@ type articleSection struct {
 	Title      string
 	Paragraphs []string
 	Points     []string
+	HTML       template.HTML
 }
 
 type articleLink struct {
@@ -76,14 +79,24 @@ type articleLink struct {
 	Slug  string
 }
 
+type articleContributor struct {
+	Name        string
+	Affiliation string
+}
+
 type articlePage struct {
 	Slug            string
 	Cluster         string
 	Position        int
 	Title           string
+	Subtitle        string
 	MetaTitle       string
 	MetaDescription string
 	Description     string
+	Category        string
+	Version         string
+	Collaboration   string
+	Contributors    []articleContributor
 	Published       string
 	Modified        string
 	ReadingTime     string

@@ -65,6 +65,22 @@
       "name": "Baumgartner Digital Infrastructure",
       "url": "{{ .SiteURL }}/"
     },
+    {{- if .Contributors }}
+    "contributor": [
+      {{- range $i, $c := .Contributors }}{{ if $i }},{{ end }}
+      {
+        "@type": "Person",
+        "name": "{{ $c.Name }}"
+        {{- if $c.Affiliation }},
+        "affiliation": {
+          "@type": "Organization",
+          "name": "{{ $c.Affiliation }}"
+        }
+        {{- end }}
+      }
+      {{- end }}
+    ],
+    {{- end }}
     "publisher": {
       "@type": "Organization",
       "name": "Baumgartner Digital Infrastructure",
@@ -173,10 +189,16 @@
     <header class="article-header">
 
       <p class="section-label">
-        Technical note
+        {{- if .Category }}{{ .Category }}{{ else }}Technical note{{ end }}
       </p>
 
       <h1>{{ .Title }}</h1>
+
+      {{- if .Subtitle }}
+      <p class="article-subtitle">
+        {{ .Subtitle }}
+      </p>
+      {{- end }}
 
       <p class="article-lead">
         {{ .Description }}
@@ -190,6 +212,26 @@
         <span aria-hidden="true">·</span>
 
         <span>{{ .ReadingTime }}</span>
+        {{- if .Version }}
+
+        <span aria-hidden="true">·</span>
+
+        <span>Version {{ .Version }}</span>
+        {{- end }}
+        {{- if .Contributors }}
+
+        <span aria-hidden="true">·</span>
+
+        <span>
+          {{- range $i, $c := .Contributors }}{{ if $i }} and {{ end }}{{ $c.Name }}{{- end }}
+        </span>
+        {{- end }}
+        {{- if .Collaboration }}
+
+        <span aria-hidden="true">·</span>
+
+        <span>{{ .Collaboration }}</span>
+        {{- end }}
       </div>
 
     </header>
@@ -212,6 +254,10 @@
           <li>{{ . }}</li>
           {{- end }}
         </ul>
+        {{- end }}
+
+        {{- if .HTML }}
+        {{ .HTML }}
         {{- end }}
 
       </section>

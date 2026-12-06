@@ -297,6 +297,53 @@
 
     </section>
 
+    <section class="articles-cluster" aria-labelledby="case-studies-heading">
+
+      <p class="section-label">
+        Case Studies
+      </p>
+
+      <h2 id="case-studies-heading">
+        Collaborative evaluations and applied evidence studies.
+      </h2>
+
+      <div class="article-list">
+
+{{- range . }}
+{{- if eq .Cluster "Case Study" }}
+
+        <article class="article-card">
+
+          <p class="article-card__meta">
+            Case Study · {{ .Published }} · {{ .ReadingTime }}
+          </p>
+
+          <h3>
+            <a href="/articles/{{ .Slug }}/">
+              {{ .Title }}
+            </a>
+          </h3>
+
+          <p>
+            {{ .Description }}
+          </p>
+
+          <a
+            class="article-card__link"
+            href="/articles/{{ .Slug }}/"
+          >
+            Read case study →
+          </a>
+
+        </article>
+
+{{- end }}
+{{- end }}
+
+      </div>
+
+    </section>
+
   </div>
 
 </main>
