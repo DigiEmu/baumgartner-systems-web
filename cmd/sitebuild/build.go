@@ -197,6 +197,45 @@ func buildStudiesPage() error {
 		)
 	}
 
+	studyTemplate, err := template.ParseFiles(
+		"templates/study.html",
+	)
+
+	if err != nil {
+		return fmt.Errorf(
+			"parse study template: %w",
+			err,
+		)
+	}
+
+	for _, s := range publicStudies {
+		if s.Slug == "" {
+			continue
+		}
+
+		s.SiteURL = siteURL
+		s.CanonicalPath = "/studies/" + s.Slug + "/"
+
+		studyTarget := filepath.Join(
+			publicDir,
+			"studies",
+			s.Slug,
+			"index.html",
+		)
+
+		if err := renderTemplate(
+			studyTemplate,
+			studyTarget,
+			s,
+		); err != nil {
+			return fmt.Errorf(
+				"build study %s: %w",
+				s.Slug,
+				err,
+			)
+		}
+	}
+
 	return nil
 }
 func buildArcaDemo() error {

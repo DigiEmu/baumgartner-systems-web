@@ -67,11 +67,17 @@ type technologyPage struct {
 	PilotCTA   string
 }
 
+type contentLink struct {
+	Label string
+	URL   string
+}
+
 type articleSection struct {
 	Title      string
 	Paragraphs []string
 	Points     []string
 	HTML       template.HTML
+	Links      []contentLink
 }
 
 type articleLink struct {
