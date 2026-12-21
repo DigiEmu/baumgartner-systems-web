@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>VAID × DigiEmu Phase 0 Case Study | Baumgartner Digital Infrastructure</title>
+  <meta
+    name="description"
+    content="A Phase 0 technical case study examining whether preserved evidence can establish authority at the relevant time across the VAID, SYNTHERA and DigiEmu interoperability boundary."
+  >
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://baumgartner.systems/studies/vaid-digiemu-phase-0/">
+
+  <meta property="og:site_name" content="Baumgartner Digital Infrastructure">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="VAID × DigiEmu Phase 0 Case Study | Baumgartner Digital Infrastructure">
+  <meta property="og:description" content="A Phase 0 technical case study examining whether preserved evidence can establish authority at the relevant time across the VAID, SYNTHERA and DigiEmu interoperability boundary.">
+  <meta property="og:url" content="https://baumgartner.systems/studies/vaid-digiemu-phase-0/">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="VAID × DigiEmu Phase 0 Case Study | Baumgartner Digital Infrastructure">
+  <meta name="twitter:description" content="A Phase 0 technical case study examining whether preserved evidence can establish authority at the relevant time across the VAID, SYNTHERA and DigiEmu interoperability boundary.">
+
+  <meta name="theme-color" content="#b8912b" id="theme-color-meta">
+
+  <link rel="icon" type="image/webp" href="/assets/images/brand/glyph.webp">
+
+  <script>
+    (() => {
+      const stored = (() => {
+        try { return localStorage.getItem("baumgartner-theme"); } catch (e) { return null; }
+      })();
+      const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = stored || (dark ? "dark" : "light");
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/studies.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https:\/\/baumgartner.systems\/studies\/vaid-digiemu-phase-0\/#webpage",
+        "url": "https:\/\/baumgartner.systems\/studies\/vaid-digiemu-phase-0\/",
+        "name": "VAID × DigiEmu Phase 0 Case Study | Baumgartner Digital Infrastructure",
+        "description": "A Phase 0 technical case study examining whether preserved evidence can establish authority at the relevant time across the VAID, SYNTHERA and DigiEmu interoperability boundary.",
+        "isPartOf": {
+          "@type": "CollectionPage",
+          "@id": "https:\/\/baumgartner.systems/studies/#webpage",
+          "url": "https:\/\/baumgartner.systems/studies/",
+          "name": "Studies & Collaborations"
+        },
+        "about": {
+          "@type": "Thing",
+          "name": "VAID × DigiEmu — Authorisation, Revocation and Independent Verification"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Baumgartner Digital Infrastructure",
+          "url": "https:\/\/baumgartner.systems/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https:\/\/baumgartner.systems/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Studies & Collaborations",
+            "item": "https:\/\/baumgartner.systems/studies/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "VAID × DigiEmu — Authorisation, Revocation and Independent Verification",
+            "item": "https:\/\/baumgartner.systems\/studies\/vaid-digiemu-phase-0\/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+
+      <a
+        class="site-brand"
+        href="/"
+        aria-label="Baumgartner Digital Infrastructure home"
+      >
+        <picture class="site-brand__picture">
+          <source
+            srcset="/assets/images/brand/logo-header-dark.webp"
+            media="(prefers-color-scheme: dark)"
+          >
+          <img
+            class="site-brand__logo"
+            src="/assets/images/brand/logo-header.webp"
+            alt="Baumgartner Digital Infrastructure"
+            decoding="async"
+          >
+        </picture>
+      </a>
+
+      <button
+        class="mobile-nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Open navigation"
+      >
+        <span
+          class="mobile-nav-toggle__pearl"
+          aria-hidden="true"
+        >
+          <span class="mobile-nav-toggle__spark"></span>
+        </span>
+
+        <span class="sr-only">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Studies navigation">
+        <a href="/">Home</a>
+        <a href="/services/">Services</a>
+        <a href="/articles/">Articles</a>
+        <a href="/studies/">Studies</a>
+        <a href="/arca/">Arca</a>
+        <a href="/pilot/">Pilot</a>
+        <a href="/about/">About</a>
+        <a href="/pilot/" class="site-nav__cta">Discuss a Pilot</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="studies-page">
+
+    <article class="study-detail">
+
+      <header class="study-detail__header">
+
+        <p class="section-label">
+          Phase 0 Technical Case Study
+        </p>
+
+        <h1>VAID × DigiEmu — Authorisation, Revocation and Independent Verification</h1>
+        <p class="study-detail__subtitle">
+          Phase 0 Technical Case Study
+        </p>
+        <p class="study-detail__attribution">
+          Baumgartner Digital Infrastructure × Solara Associates
+        </p>
+
+        <div class="study-detail__meta">
+          <span>BDI-VAID-CS-001</span>
+
+          <span aria-hidden="true">·</span>
+
+          <span>Draft for joint review</span>
+
+          <span aria-hidden="true">·</span>
+
+          <span>Version 0.2</span>
+
+          <span aria-hidden="true">·</span>
+
+          <span>Baseline v0.5.1</span>
+
+          <span aria-hidden="true">·</span>
+
+          <span>Revised 18 December 2026</span>
+        </div>
+        <p class="study-detail__note">
+          <strong>Draft for joint review.</strong>
+          This case study is prepared for joint review and should not be treated as final joint publication until both parties confirm the technical description, attribution and publication scope.
+        </p>
+
+      </header>
+
+      <div class="study-detail__body">
+
+        <section class="study-detail__section">
+
+          <h2>Overview</h2>
+          <p>Phase 0 examined whether an independent verifier could assess evidence of an authorisation decision while the authorisation system retained control over execution.</p>
+          <p>The central question was whether the available evidence could show that an agent had authority to act at the relevant time, including when someone later revoked its credential.</p>
+
+        </section>
+
+        <section class="study-detail__section">
+
+          <h2>The roles in Phase 0</h2>
+          <div class="study-roles">
+  <div class="study-role">
+    <h3>VAID</h3>
+    <p>The open verifiable credential and its rules for narrowing delegated authority and revoking credentials.</p>
+  </div>
+  <div class="study-role">
+    <h3>SYNTHERA</h3>
+    <p>The authorisation runtime, gateway and operational authority model, including the context in which actions occur.</p>
+  </div>
+  <div class="study-role">
+    <h3>DigiEmu</h3>
+    <p>Independent evaluation of the evidence made available for review and the production of a structured verification result.</p>
+  </div>
+</div>
+
+        </section>
+
+        <section class="study-detail__section">
+
+          <h2>The verification problem</h2>
+          <p>At execution time, the runtime asks whether this actor may perform this action now. A later reviewer asks what the preserved evidence can establish about authority at that earlier moment.</p>
+          <p>Revocation makes the distinction concrete. A credential may be revoked today even though the agent had authority when it acted. A retrospective assessment therefore needs evidence of the order of events.</p>
+          <p>The study did not attempt to reproduce SYNTHERA, replace its authorisation model, or establish a production integration.</p>
+
+        </section>
+
+        <section class="study-detail__section">
+
+          <h2>Phase 0 architecture</h2>
+          <p>The SYNTHERA runtime and gateway handle operational authorisation. DigiEmu evaluates the evidence available across the agreed interoperability boundary. The verifier can assess a claim without controlling the system that performed the action.</p>
+          <p>This separation makes the supporting records important. Each conclusion must follow from evidence the reviewer can inspect. A reviewer cannot fill gaps by assuming how the runtime behaved.</p>
+
+        </section>
+
+        <section class="study-detail__section">
+
+          <h2>Verification outcomes</h2>
+          <p>These four terms describe two different questions in the case study. PASS and FAIL concern verification. REVOKED and INSUFFICIENT_EVIDENCE concern the assessment of authority. The table describes selected outcomes.</p>
+<div class="study-table-wrap" tabindex="0" role="region" aria-label="Verification outcome meanings">
+  <table class="study-table">
+    <thead>
+      <tr>
+        <th scope="col">Outcome</th>
+        <th scope="col">Meaning</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="outcome outcome--pass">PASS</span></td>
+        <td>The evidence passed the relevant verification checks. A signed request can pass even if the credential was revoked.</td>
+      </tr>
+      <tr>
+        <td><span class="outcome outcome--fail">FAIL</span></td>
+        <td>The evidence failed a declared check, such as verification of the request signature.</td>
+      </tr>
+      <tr>
+        <td><span class="outcome outcome--insufficient">INSUFFICIENT_EVIDENCE</span></td>
+        <td>The available evidence could not establish the authority claim in either direction.</td>
+      </tr>
+      <tr>
+        <td><span class="outcome outcome--revoked">REVOKED</span></td>
+        <td>The evidence establishes that revocation took effect before the action under review.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>A successful signature check can coexist with an unresolved authority assessment. A conclusion of REVOKED requires evidence about the relevant time.</p>
+
+        </section>
+
+        <section class="study-detail__section">
+
+          <h2>Scenario A — revocation precedes the action</h2>
+          <p><span class="outcome outcome--revoked">Expected assessment in the synthetic vector — REVOKED</span></p>
+<p>The generator constructs this scenario with revocation first. Its expected assessment uses that known sequence. An independent reviewer could reach the same conclusion if the preserved evidence established that the revocation took effect before the action.</p>
+
+        </section>
+
+        <section class="study-detail__section">
+
+          <h2>Scenario B — the action occurs first, but the order is unavailable</h2>
+          <p><span class="outcome outcome--insufficient">Expected assessment in the synthetic vector — INSUFFICIENT_EVIDENCE</span></p>
+<p>A credential that was revoked after the action yields the same later status as one revoked beforehand. In this scenario, the status check alone leaves the authority at the time of action unresolved.</p>
+
+        </section>
+
+        <section class="study-detail__section">
+
+          <h2>Scenario B — interpretation of the expected result</h2>
+          <p>The Phase 0 synthetic reference store returned status without a revocation time, so historical ordering could not always be established from the status response alone, and the verifier correctly reported INSUFFICIENT_EVIDENCE rather than inferring an ordering it could not demonstrate. Exposing a revocation time that a verifier can independently check, so action-versus-revocation ordering can be reconstructed, is an open interoperability item rather than a solved capability on either side today.</p>
+          <p>The public vector records this as Solara&#39;s expected assessment for the synthetic scenario. It contains no independent DigiEmu execution trace.</p>
+
+        </section>
+
+        <section class="study-detail__section">
+
+          <h2>Temporal evidence as an interoperability requirement</h2>
+          <p>A reviewer must be able to link the recorded action to the effective revocation of the same credential.</p>
+          <p>Solara reports that SYNTHERA explored RFC 3161 timestamping at staging level only. A timestamp can establish that a record existed by a particular time.</p>
+          <p>A public transparency log could also document entry order. Whether either mechanism can establish the actual order of the two events depends on how the records bind to them. This remains an open interoperability question.</p>
+
+        </section>
+
+        <section class="study-detail__section">
+
+          <h2>Reference implementation and test execution</h2>
+          <p>The interoperability review used working baseline v0.5.1. The public historical record preserves the earlier v0.1 draft. The two versions serve different purposes.</p>
+          <p>Baumgartner Digital Infrastructure reported that 59 of 59 reference demo tests passed. This figure concerns the synthetic demo suite. It provides no independent reproduction of the eight published VAID vectors or evidence of production readiness.</p>
+
+        </section>
+
+        <section class="study-detail__section">
+
+          <h2>What Phase 0 established</h2>
+          <ul>
+            <li>Operational authorisation and independent verification can remain separate.</li>
+            <li>PASS, FAIL, INSUFFICIENT_EVIDENCE and REVOKED have distinct meanings.</li>
+            <li>Current status alone cannot establish historical authority in these two scenarios.</li>
+            <li>A verification result should make missing evidence visible.</li>
+            <li>Interoperability requires agreement on the meaning and format of evidence.</li>
+          </ul>
+
+        </section>
+
+        <section class="study-detail__section">
+
+          <h2>What Phase 0 did not establish</h2>
+          <ul>
+            <li>Independent reproduction of VAID or SYNTHERA.</li>
+            <li>Independent reproduction of DigiEmu by VAID.</li>
+            <li>Production deployment or production integration.</li>
+            <li>Certification, accreditation or regulatory approval.</li>
+            <li>Universal correctness of either architecture.</li>
+            <li>Factual truth beyond the declared verification boundary.</li>
+            <li>Complete temporal ordering where the required evidence was absent.</li>
+          </ul>
+
+        </section>
+
+        <section class="study-detail__section">
+
+          <h2>Methodological independence</h2>
+          <p>Solara Associates retains responsibility for SYNTHERA&#39;s authorisation architecture and operational semantics. Baumgartner Digital Infrastructure retains responsibility for DigiEmu and its independent verification methodology.</p>
+          <p>The collaboration examined a specific question. What evidence must cross the boundary between the systems for an independent verifier to justify a claim?</p>
+
+        </section>
+
+        <section class="study-detail__section">
+
+          <h2>Phase 0 outcome</h2>
+          <p>The synthetic scenarios illustrate how one system can decide whether an action may proceed while another evaluates the available records later. A reviewer can verify a signature and still lack sufficient evidence to establish authority at the moment of action.</p>
+          <p>The joint work concluded with Phase 0. The open question is how to make the effective time of revocation independently verifiable in relation to an action.</p>
+
+        </section>
+
+        <section class="study-detail__section">
+
+          <h2>Attribution</h2>
+          <dl class="study-attribution">
+  <dt>VAID</dt>
+  <dd>The open verifiable credential and its attenuation and revocation model.</dd>
+  <dt>SYNTHERA</dt>
+  <dd>The authorisation runtime, gateway and operational authority model.</dd>
+  <dt>Baumgartner Digital Infrastructure / DigiEmu</dt>
+  <dd>Independent verification methodology, verifier implementation and verification-result modelling.</dd>
+</dl>
+<h3 class="study-attribution__subheading">Individual attribution</h3>
+<dl class="study-attribution">
+  <dt>Allan Smeyatsky</dt>
+  <dd>Solara Associates</dd>
+  <dt>Bruno Baumgartner</dt>
+  <dd>Baumgartner Digital Infrastructure, DigiEmu Verification Framework</dd>
+</dl>
+
+        </section>
+
+        <section class="study-detail__section">
+
+          <h2>Public technical references</h2>
+          <p>Solara&#39;s Phase 0 record contains the historical draft, generator and eight synthetic test vectors. The expected values originate from the VAID side. The separate reference demo test count comes from Baumgartner Digital Infrastructure&#39;s project records.</p>
+          <ul>
+            <li>VAID × DigiEmu Phase 0 historical record</li>
+            <li>Publication commit c2730c7</li>
+            <li>Synthetic test vectors and proposed outcomes</li>
+            <li>RFC 3161 — Time-Stamp Protocol</li>
+          </ul>
+
+        </section>
+
+      </div>
+
+      <aside class="study-detail__back">
+        <a href="/studies/">
+          ← Back to Studies &amp; Collaborations
+        </a>
+      </aside>
+
+    </article>
+
+  </main>
+
+  <script src="/assets/js/header.js" defer></script>
+  <script src="/assets/js/theme.js" defer></script>
+  <script src="/assets/js/cursor.js" defer></script>
+
+</body>
+</html>

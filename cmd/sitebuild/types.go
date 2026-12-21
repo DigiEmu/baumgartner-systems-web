@@ -87,21 +87,35 @@ type articleContributor struct {
 type study struct {
 	ID               string
 	Position         int
+	Slug             string
 	Title            string
+	Subtitle         string
 	Summary          string
 	Category         string
 	Status           string
+	StatusNote       string
 	Version          string
+	Baseline         string
 	Published        string
 	PublishedDisplay string
+	Revised          string
+	RevisedDisplay   string
 	Contribution     string
+	Attribution      string
 	Organisations    []string
 	Contributors     []string
 	ArticleURL       string
+	CTALabel         string
 	PDFURL           string
 	DOI              string
 	RepositoryURL    string
 	PublicVisibility bool
+
+	MetaTitle       string
+	MetaDescription string
+	CanonicalPath   string
+	SiteURL         string
+	Sections        []articleSection
 }
 
 type studiesPage struct {

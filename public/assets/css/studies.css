@@ -271,6 +271,255 @@
 
 
 /* =========================================================
+   DRAFT STATUS
+   ========================================================= */
+
+.study-card__status--draft {
+  color: #9a6700;
+  border-color: rgba(154, 103, 0, 0.4);
+  background: rgba(154, 103, 0, 0.08);
+}
+
+
+/* =========================================================
+   STUDY DETAIL PAGE
+   (nested sections must not inherit the global sticky rules)
+   ========================================================= */
+
+.study-detail {
+  display: block !important;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding-top: clamp(9rem, 14vw, 13rem);
+  padding-bottom: clamp(4rem, 7vw, 6rem);
+}
+
+.study-detail__section {
+  position: relative !important;
+  inset: auto !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+
+  display: block !important;
+
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 0 !important;
+  height: auto !important;
+
+  overflow: visible !important;
+  transform: none !important;
+  z-index: auto !important;
+
+  padding: 2.5rem 0 !important;
+  border-top: 0 !important;
+  border-bottom: 1px solid var(--line);
+}
+
+.study-detail__section h2 {
+  margin-bottom: 1.25rem;
+}
+
+.study-detail__section p,
+.study-detail__section li {
+  line-height: 1.8;
+}
+
+.study-detail__section p {
+  max-width: 760px;
+}
+
+.study-detail__section ul {
+  max-width: 760px;
+  margin-top: 1.5rem;
+}
+
+.study-detail__header {
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.study-detail__header h1 {
+  max-width: 850px;
+  margin-top: 1rem;
+}
+
+.study-detail__subtitle {
+  margin-top: 0.75rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.study-detail__attribution {
+  margin-top: 1rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.study-detail__meta {
+  margin-top: 1.5rem;
+  opacity: 0.65;
+  font-size: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.6rem;
+}
+
+.study-detail__note {
+  margin-top: 1.75rem;
+  padding: 1rem 1.25rem;
+  max-width: 760px;
+  border: 1px solid rgba(154, 103, 0, 0.4);
+  border-left-width: 3px;
+  border-radius: var(--radius-s);
+  background: rgba(154, 103, 0, 0.08);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.study-detail__note strong {
+  color: #9a6700;
+}
+
+.study-detail__back {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+
+/* =========================================================
+   STUDY DETAIL COMPONENTS
+   ========================================================= */
+
+.study-roles {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  max-width: 760px;
+  margin: 1.5rem 0;
+}
+
+.study-role {
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+}
+
+.study-role h3 {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.study-role ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.study-table-wrap {
+  max-width: 760px;
+  margin-top: 1.5rem;
+  overflow-x: auto;
+}
+
+.study-table-wrap:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.study-table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.study-table th,
+.study-table td {
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--line);
+  text-align: left;
+  line-height: 1.5;
+  vertical-align: top;
+}
+
+.study-table thead th {
+  font-weight: 600;
+  background: var(--surface);
+}
+
+.outcome {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid;
+  border-radius: var(--radius-s);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.outcome--pass {
+  color: #166534;
+  border-color: rgba(22, 101, 52, 0.35);
+  background: rgba(22, 101, 52, 0.08);
+}
+
+.outcome--fail {
+  color: #b91c1c;
+  border-color: rgba(185, 28, 28, 0.35);
+  background: rgba(185, 28, 28, 0.08);
+}
+
+.outcome--insufficient {
+  color: #9a6700;
+  border-color: rgba(154, 103, 0, 0.4);
+  background: rgba(154, 103, 0, 0.08);
+}
+
+.outcome--revoked {
+  color: #6d28d9;
+  border-color: rgba(109, 40, 217, 0.35);
+  background: rgba(109, 40, 217, 0.08);
+}
+
+.study-attribution {
+  max-width: 760px;
+  margin-top: 1.5rem;
+}
+
+.study-attribution dt {
+  font-weight: 600;
+  margin-top: 1rem;
+}
+
+.study-attribution dt:first-child {
+  margin-top: 0;
+}
+
+.study-attribution dd {
+  margin: 0.35rem 0 0;
+  line-height: 1.8;
+}
+
+.study-attribution__subheading {
+  margin: 2rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+
+/* =========================================================
    DARK MODE
    ========================================================= */
 
@@ -278,6 +527,45 @@
   color: #4ac26b;
   border-color: rgba(74, 194, 107, 0.35);
   background: rgba(74, 194, 107, 0.12);
+}
+
+:root[data-theme="dark"] .study-card__status--draft {
+  color: #d29922;
+  border-color: rgba(210, 153, 34, 0.4);
+  background: rgba(210, 153, 34, 0.12);
+}
+
+:root[data-theme="dark"] .study-detail__note {
+  border-color: rgba(210, 153, 34, 0.4);
+  background: rgba(210, 153, 34, 0.12);
+}
+
+:root[data-theme="dark"] .study-detail__note strong {
+  color: #d29922;
+}
+
+:root[data-theme="dark"] .outcome--pass {
+  color: #4ac26b;
+  border-color: rgba(74, 194, 107, 0.35);
+  background: rgba(74, 194, 107, 0.12);
+}
+
+:root[data-theme="dark"] .outcome--fail {
+  color: #ff7b72;
+  border-color: rgba(255, 123, 114, 0.35);
+  background: rgba(255, 123, 114, 0.1);
+}
+
+:root[data-theme="dark"] .outcome--insufficient {
+  color: #d29922;
+  border-color: rgba(210, 153, 34, 0.4);
+  background: rgba(210, 153, 34, 0.12);
+}
+
+:root[data-theme="dark"] .outcome--revoked {
+  color: #a371f7;
+  border-color: rgba(163, 113, 247, 0.4);
+  background: rgba(163, 113, 247, 0.12);
 }
 
 
@@ -298,5 +586,9 @@
 
   .study-card {
     padding: 1.5rem;
+  }
+
+  .study-roles {
+    grid-template-columns: 1fr;
   }
 }

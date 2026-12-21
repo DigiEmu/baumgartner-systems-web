@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>{{ .MetaTitle }}</title>
+  <meta
+    name="description"
+    content="{{ .MetaDescription }}"
+  >
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="{{ .SiteURL }}{{ .CanonicalPath }}">
+
+  <meta property="og:site_name" content="Baumgartner Digital Infrastructure">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{ .MetaTitle }}">
+  <meta property="og:description" content="{{ .MetaDescription }}">
+  <meta property="og:url" content="{{ .SiteURL }}{{ .CanonicalPath }}">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ .MetaTitle }}">
+  <meta name="twitter:description" content="{{ .MetaDescription }}">
+
+  <meta name="theme-color" content="#b8912b" id="theme-color-meta">
+
+  <link rel="icon" type="image/webp" href="/assets/images/brand/glyph.webp">
+
+  <script>
+    (() => {
+      const stored = (() => {
+        try { return localStorage.getItem("baumgartner-theme"); } catch (e) { return null; }
+      })();
+      const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = stored || (dark ? "dark" : "light");
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/studies.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "{{ .SiteURL }}{{ .CanonicalPath }}#webpage",
+        "url": "{{ .SiteURL }}{{ .CanonicalPath }}",
+        "name": "{{ .MetaTitle }}",
+        "description": "{{ .MetaDescription }}",
+        "isPartOf": {
+          "@type": "CollectionPage",
+          "@id": "{{ .SiteURL }}/studies/#webpage",
+          "url": "{{ .SiteURL }}/studies/",
+          "name": "Studies & Collaborations"
+        },
+        "about": {
+          "@type": "Thing",
+          "name": "{{ .Title }}"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Baumgartner Digital Infrastructure",
+          "url": "{{ .SiteURL }}/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "{{ .SiteURL }}/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Studies & Collaborations",
+            "item": "{{ .SiteURL }}/studies/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "{{ .Title }}",
+            "item": "{{ .SiteURL }}{{ .CanonicalPath }}"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+
+      <a
+        class="site-brand"
+        href="/"
+        aria-label="Baumgartner Digital Infrastructure home"
+      >
+        <picture class="site-brand__picture">
+          <source
+            srcset="/assets/images/brand/logo-header-dark.webp"
+            media="(prefers-color-scheme: dark)"
+          >
+          <img
+            class="site-brand__logo"
+            src="/assets/images/brand/logo-header.webp"
+            alt="Baumgartner Digital Infrastructure"
+            decoding="async"
+          >
+        </picture>
+      </a>
+
+      <button
+        class="mobile-nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Open navigation"
+      >
+        <span
+          class="mobile-nav-toggle__pearl"
+          aria-hidden="true"
+        >
+          <span class="mobile-nav-toggle__spark"></span>
+        </span>
+
+        <span class="sr-only">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Studies navigation">
+        <a href="/">Home</a>
+        <a href="/services/">Services</a>
+        <a href="/articles/">Articles</a>
+        <a href="/studies/">Studies</a>
+        <a href="/arca/">Arca</a>
+        <a href="/pilot/">Pilot</a>
+        <a href="/about/">About</a>
+        <a href="/pilot/" class="site-nav__cta">Discuss a Pilot</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="studies-page">
+
+    <article class="study-detail">
+
+      <header class="study-detail__header">
+
+        <p class="section-label">
+          {{ .Category }}
+        </p>
+
+        <h1>{{ .Title }}</h1>
+
+        {{- if .Subtitle }}
+        <p class="study-detail__subtitle">
+          {{ .Subtitle }}
+        </p>
+        {{- end }}
+
+        {{- if .Attribution }}
+        <p class="study-detail__attribution">
+          {{ .Attribution }}
+        </p>
+        {{- end }}
+
+        <div class="study-detail__meta">
+          <span>{{ .ID }}</span>
+
+          <span aria-hidden="true">·</span>
+
+          <span>{{ .Status }}</span>
+          {{- if .Version }}
+
+          <span aria-hidden="true">·</span>
+
+          <span>Version {{ .Version }}</span>
+          {{- end }}
+          {{- if .Baseline }}
+
+          <span aria-hidden="true">·</span>
+
+          <span>Baseline {{ .Baseline }}</span>
+          {{- end }}
+          {{- if .RevisedDisplay }}
+
+          <span aria-hidden="true">·</span>
+
+          <span>Revised {{ .RevisedDisplay }}</span>
+          {{- end }}
+        </div>
+
+        {{- if .StatusNote }}
+        <p class="study-detail__note">
+          <strong>Draft for joint review.</strong>
+          {{ .StatusNote }}
+        </p>
+        {{- end }}
+
+      </header>
+
+      <div class="study-detail__body">
+
+        {{- range .Sections }}
+
+        <section class="study-detail__section">
+
+          <h2>{{ .Title }}</h2>
+
+          {{- range .Paragraphs }}
+          <p>{{ . }}</p>
+          {{- end }}
+
+          {{- if .Points }}
+          <ul>
+            {{- range .Points }}
+            <li>{{ . }}</li>
+            {{- end }}
+          </ul>
+          {{- end }}
+
+          {{- if .HTML }}
+          {{ .HTML }}
+          {{- end }}
+
+        </section>
+
+        {{- end }}
+
+      </div>
+
+      <aside class="study-detail__back">
+        <a href="/studies/">
+          ← Back to Studies &amp; Collaborations
+        </a>
+      </aside>
+
+    </article>
+
+  </main>
+
+  <script src="/assets/js/header.js" defer></script>
+  <script src="/assets/js/theme.js" defer></script>
+  <script src="/assets/js/cursor.js" defer></script>
+
+</body>
+</html>
