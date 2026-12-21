@@ -227,13 +227,17 @@
           <article class="study-card">
 
             <div class="study-card__meta">
-              <span class="study-card__status">{{ .Status }}</span>
+              <span class="study-card__status{{ if ne .Status "Published" }} study-card__status--draft{{ end }}">{{ .Status }}</span>
               <span class="study-card__tag">{{ .Category }}</span>
               <span class="study-card__id">{{ .ID }}</span>
+              {{- if .Version }}
               <span aria-hidden="true">·</span>
               <span>v{{ .Version }}</span>
+              {{- end }}
+              {{- if .PublishedDisplay }}
               <span aria-hidden="true">·</span>
               <time datetime="{{ .Published }}">{{ .PublishedDisplay }}</time>
+              {{- end }}
             </div>
 
             <h3>
@@ -259,7 +263,7 @@
             </p>
 
             <a class="study-card__link" href="{{ .ArticleURL }}">
-              Read case study →
+              {{ if .CTALabel }}{{ .CTALabel }}{{ else }}Read case study →{{ end }}
             </a>
 
           </article>

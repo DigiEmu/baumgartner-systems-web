@@ -30,10 +30,8 @@ var studies = []study{
 		ID:       "BDI-VAID-CS-001",
 		Slug:     "vaid-digiemu-phase-0",
 		Category: "Phase 0 Technical Case Study",
-		Status:   "Draft for joint review",
+		Status:   "Published",
 		Version:  "0.2",
-
-		StatusNote: "This case study is prepared for joint review and should not be treated as final joint publication until both parties confirm the technical description, attribution and publication scope.",
 
 		Title:    "VAID × DigiEmu — Authorisation, Revocation and Independent Verification",
 		Subtitle: "Phase 0 Technical Case Study",
@@ -223,11 +221,23 @@ var studies = []study{
 				Paragraphs: []string{
 					"Solara's Phase 0 record contains the historical draft, generator and eight synthetic test vectors. The expected values originate from the VAID side. The separate reference demo test count comes from Baumgartner Digital Infrastructure's project records.",
 				},
-				Points: []string{
-					"VAID × DigiEmu Phase 0 historical record",
-					"Publication commit c2730c7",
-					"Synthetic test vectors and proposed outcomes",
-					"RFC 3161 — Time-Stamp Protocol",
+				Links: []contentLink{
+					{
+						Label: "VAID × DigiEmu Phase 0 historical record",
+						URL:   "https://github.com/solara-associates/vaid/tree/c2730c79bd8dc842406642d1042e8dbcd9492f9f/docs/digiemu-interop/phase0",
+					},
+					{
+						Label: "Publication commit c2730c7",
+						URL:   "https://github.com/solara-associates/vaid/commit/c2730c79bd8dc842406642d1042e8dbcd9492f9f",
+					},
+					{
+						Label: "Synthetic test vectors and proposed outcomes",
+						URL:   "https://github.com/solara-associates/vaid/tree/c2730c79bd8dc842406642d1042e8dbcd9492f9f/docs/digiemu-interop/phase0/vectors",
+					},
+					{
+						Label: "RFC 3161 — Time-Stamp Protocol",
+						URL:   "https://www.rfc-editor.org/rfc/rfc3161",
+					},
 				},
 			},
 		},

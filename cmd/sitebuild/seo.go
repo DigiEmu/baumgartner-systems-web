@@ -75,6 +75,18 @@ func buildSEOFiles() error {
 				"/</loc></url>\n"
 	}
 
+	for _, s := range studies {
+		if !s.PublicVisibility || s.Slug == "" {
+			continue
+		}
+		sitemap +=
+			"  <url><loc>" +
+				siteURL +
+				"/studies/" +
+				s.Slug +
+				"/</loc></url>\n"
+	}
+
 	sitemap +=
 		"  <url><loc>" +
 			siteURL +
