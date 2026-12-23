@@ -602,3 +602,174 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* =========================================================
+   STUDY DETAIL — MOBILE COMPOSITION (<= 600px)
+   Desktop rules above are untouched; everything below is
+   scoped to small viewports only.
+   ========================================================= */
+
+/* below the 900px article cap the article fills the viewport —
+   give it real side margins instead of running edge-to-edge */
+@media (max-width: 900px) {
+  .study-detail {
+    padding-inline: var(--space-l);
+  }
+}
+
+@media (max-width: 600px) {
+
+  /* content-driven hero: short top gap under the sticky
+     header instead of the desktop-height padding, and real
+     horizontal padding (previously the article ran flush
+     to the viewport edges) */
+  .study-detail {
+    padding-inline: 20px;
+    padding-top: clamp(3.5rem, 14vw, 4.5rem);
+    padding-bottom: 3rem;
+  }
+
+  .study-detail__header {
+    padding-bottom: 2rem;
+  }
+
+  .study-detail__header h1 {
+    margin-top: 0.85rem;
+    font-size: clamp(1.7rem, 7.4vw, 1.95rem);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+  }
+
+  .study-detail__subtitle {
+    margin-top: 0.65rem;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .study-detail__attribution {
+    margin-top: 1.15rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  /* metadata: two-column wrap grid, separators hidden so
+     they cannot strand as isolated dots */
+  .study-detail__meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem 0.9rem;
+    margin-top: 1.25rem;
+    opacity: 1;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+
+  .study-detail__meta span[aria-hidden="true"] {
+    display: none;
+  }
+
+  .study-detail__note {
+    margin-top: 1.5rem;
+    padding: 0.9rem 1rem;
+  }
+
+  /* body rhythm */
+  .study-detail__section {
+    padding: 2.25rem 0 !important;
+  }
+
+  .study-detail__section h2 {
+    margin-bottom: 1rem;
+    font-size: clamp(1.35rem, 5.6vw, 1.5rem);
+    line-height: 1.25;
+  }
+
+  .study-detail__section h3 {
+    font-size: 1.05rem;
+  }
+
+  .study-detail__section p,
+  .study-detail__section li {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .study-detail__section p + p,
+  .study-detail__section p + ul,
+  .study-detail__section ul + p {
+    margin-top: 1rem;
+  }
+
+  /* outcome table -> stacked cards: no horizontal scroll */
+  .study-table-wrap {
+    overflow-x: visible;
+  }
+
+  .study-table,
+  .study-table tbody {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .study-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .study-table tr {
+    display: block;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--line);
+  }
+
+  .study-table tr + tr {
+    margin-top: 0.75rem;
+  }
+
+  .study-table th,
+  .study-table td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .study-table td + td {
+    margin-top: 0.55rem;
+  }
+
+  /* references: wrap + comfortable tap targets */
+  .study-references li {
+    margin: 0.35rem 0;
+  }
+
+  .study-references a {
+    display: inline-block;
+    padding: 0.55rem 0;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .study-detail__back {
+    margin-top: 2.25rem;
+    padding-top: 1.75rem;
+  }
+
+  .study-detail__back a {
+    display: inline-block;
+    padding: 0.55rem 0;
+  }
+}
+
+@media (max-width: 340px) {
+  .study-detail__meta {
+    grid-template-columns: 1fr;
+  }
+}
